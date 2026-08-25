@@ -272,22 +272,23 @@ with overview_tab:
         detail3.metric("SVI", f"{county_row['RPL_THEMES']:.3f}")
         detail4.metric("PM2.5", f"{county_row['PM25_Annual_Mean']:.2f} µg/m³")
     else:
-        top_counties = filtered_data.nlargest(10, "DIABETES_AdjPrev").copy()
+        top_counties = filtered_data.nlargest(10, metric_column).copy()
         top_counties["County label"] = (
             top_counties["CountyName"] + ", " + top_counties["StateAbbr"]
         )
         area_name = selected_state if selected_state != "All states" else "the United States"
         top_figure = pink_bar_chart(
             top_counties,
-            x="DIABETES_AdjPrev",
+            x=metric_column,
             y="County label",
-            title=f"Highest Diabetes Prevalence in {area_name}",
-            x_label="Diabetes prevalence (%)",
+            title=f"Highest {selected_metric_name} in {area_name}",
+            x_label=metric_label,
+            text_format=metric_format,
         )
         st.plotly_chart(top_figure, width="stretch")
         st.caption(
             "This chart shows the ten counties with the highest estimated "
-            "adult diabetes prevalence in the current selection."
+            f"{selected_metric_name.lower()} in the current selection."
         )
 
 with relationships_tab:
