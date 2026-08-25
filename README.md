@@ -65,15 +65,15 @@ any predictor causes diabetes.
 
 ## Interactive Dashboard
 
+[Open the live U.S. County Diabetes Explorer](https://us-county-diabetes-analysis.streamlit.app/)
+
 The Streamlit dashboard includes:
 
-- a county map with state and county filters
-- diabetes, obesity, SVI, and PM2.5 measures
-- relationship charts with trend lines
-- model results and feature importance
-- a filtered data table and CSV download
-
-After deployment, add the public Streamlit link here.
+* a county map with state and county filters
+* diabetes, obesity, SVI, and PM2.5 measures
+* relationship charts with trend lines
+* model results and feature importance
+* a filtered data table and CSV download
 
 ## Project Structure
 
